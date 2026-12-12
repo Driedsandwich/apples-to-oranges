@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-core/
+example-output/
+site/
+test-results/
+playwright-report/

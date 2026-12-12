@@ -1,0 +1,9 @@
+{
+  "unit": "percent",
+  "denominator": "total population",
+  "year": 2021,
+  "ageBand": "all ages",
+  "geographyLevel": "country",
+  "placeColumn": "Location",
+  "valueColumn": "Value"
+}

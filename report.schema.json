@@ -1,0 +1,343 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Apples to Oranges audit report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "tables",
+    "keyColumns",
+    "placeMatches",
+    "unmatchedNames",
+    "unmatchedRows",
+    "candidateRowCount",
+    "flags"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "tables": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "left",
+        "right"
+      ],
+      "properties": {
+        "left": {
+          "$ref": "#/$defs/table"
+        },
+        "right": {
+          "$ref": "#/$defs/table"
+        }
+      }
+    },
+    "keyColumns": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/key"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "placeMatches": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/placeMatch"
+      }
+    },
+    "unmatchedNames": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "left",
+        "right"
+      ],
+      "properties": {
+        "left": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nameRows"
+          }
+        },
+        "right": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nameRows"
+          }
+        }
+      }
+    },
+    "unmatchedRows": {
+      "$ref": "#/$defs/rowSides"
+    },
+    "candidateRowCount": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/conflict"
+      }
+    }
+  },
+  "$defs": {
+    "table": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "rowCount",
+        "valueColumn",
+        "unit",
+        "denominator",
+        "geographyLevel",
+        "year",
+        "ageBand"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "rowCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "valueColumn": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "unit": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "denominator": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "geographyLevel": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "year": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "ageBand": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "key": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "left",
+        "right"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "place",
+            "year",
+            "ageBand"
+          ]
+        },
+        "left": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "right": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        }
+      }
+    },
+    "nameRows": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "rows"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true,
+          "minItems": 1
+        }
+      }
+    },
+    "placeMatch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "left",
+        "right",
+        "method",
+        "normalizedName"
+      ],
+      "properties": {
+        "left": {
+          "$ref": "#/$defs/nameRows"
+        },
+        "right": {
+          "$ref": "#/$defs/nameRows"
+        },
+        "method": {
+          "enum": [
+            "normalized",
+            "transliterated",
+            "spacing"
+          ]
+        },
+        "normalizedName": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "rowSides": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "left",
+        "right"
+      ],
+      "properties": {
+        "left": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
+        },
+        "right": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "conflict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "blocking",
+        "explanation",
+        "decision",
+        "columns",
+        "rows"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "unit_mismatch",
+            "denominator_mismatch",
+            "year_mismatch",
+            "non_nested_age_bins",
+            "geography_level_mismatch",
+            "unmatched_keys",
+            "age_band_mismatch",
+            "metadata_unknown",
+            "metadata_conflict",
+            "missing_place_column",
+            "invalid_place_key",
+            "ambiguous_place_names",
+            "transliteration_review",
+            "spacing_review",
+            "duplicate_keys",
+            "empty_table",
+            "no_matching_rows"
+          ]
+        },
+        "blocking": {
+          "const": true
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "columns": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "left",
+            "right"
+          ],
+          "properties": {
+            "left": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            },
+            "right": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "rows": {
+          "$ref": "#/$defs/rowSides"
+        }
+      }
+    }
+  }
+}

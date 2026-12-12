@@ -1,0 +1,17 @@
+# Apples to Oranges
+
+> Browser app, TypeScript library, CLI and stdio MCP server for reviewing joins between public-statistics CSVs.
+
+## Usage
+
+- [README](README.md)
+- [Report JSON Schema](report.schema.json)
+- [Synthetic examples](examples/README.md)
+- [Verification results](CHECKS.md)
+
+## API
+
+- `readTable(csvPath, metadataPath?)` loads a UTF-8 CSV and optional JSON sidecar.
+- `auditTableJoin(left, right)` reports matched keys and blocking conflicts.
+- `safeJoin(left, right, choices?)` returns a blocked report or the joined CSV and two replay scripts.
+- MCP tools `audit_table_join` and `safe_join` accept local CSV and sidecar paths. Use `node dist-core/mcp.js` after `npm run build:core`. See [the MCP server](src/mcp.ts).

@@ -1,0 +1,12 @@
+{
+  "conversion": {
+    "kind": "rebase_rate",
+    "table": "left",
+    "valueColumn": "rate_per_1000_births",
+    "sourcePopulationColumn": "births",
+    "targetPopulationColumn": "total_population",
+    "targetDenominator": "total population",
+    "numeratorAppliesToTarget": true,
+    "rationale": "For this synthetic example, the source rate counts the same events when expressed as a share of the total population."
+  }
+}

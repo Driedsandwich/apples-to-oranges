@@ -1,0 +1,7 @@
+{
+  "conversion": {
+    "kind": "convert_unit",
+    "table": "right",
+    "valueColumn": "rate_per_1000_total_population"
+  }
+}

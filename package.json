@@ -1,0 +1,47 @@
+{
+  "name": "apples-to-oranges",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Apples to Oranges reviews conflicts before joining public-statistics CSVs",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist-core/index.d.ts",
+      "import": "./dist-core/index.js"
+    }
+  },
+  "bin": {
+    "apples-to-oranges": "./dist-core/cli.js",
+    "apples-to-oranges-mcp": "./dist-core/mcp.js"
+  },
+  "scripts": {
+    "build": "vite build",
+    "check": "tsc --noEmit",
+    "test": "npm run build:core && node --test test/*.test.mjs",
+    "dev": "vite",
+    "build:core": "tsc -p tsconfig.build.json",
+    "preview": "vite preview",
+    "test:e2e": "npm run build && playwright test e2e/",
+    "video:record": "npm run build && playwright test video/record.spec.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@noble/hashes": "^2.5.0",
+    "csv-parse": "^7.0.3",
+    "transliteration": "^2.7.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@duckdb/node-api": "^2.0.1-r.1",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^22.20.8",
+    "ajv": "^8.20.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2"
+  }
+}

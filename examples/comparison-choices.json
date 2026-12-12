@@ -1,0 +1,9 @@
+{
+  "keepSeparate": {
+    "unit": true,
+    "denominator": true,
+    "year": true,
+    "ageBand": true
+  },
+  "approveSpacing": [{ "left": "Westport", "right": "West Port" }]
+}

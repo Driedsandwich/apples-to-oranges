@@ -1,0 +1,13 @@
+{
+  "approveTransliteration": [
+    {
+      "left": "São Exemplo",
+      "right": "Sao Exemplo"
+    },
+    {
+      "left": "Кедрово",
+      "right": "Kedrovo"
+    }
+  ],
+  "unmatched": "drop"
+}

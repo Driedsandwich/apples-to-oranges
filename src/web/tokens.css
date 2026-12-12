@@ -1,0 +1,20 @@
+:root {
+  /* Release gate · COLORS.md */
+  --canvas: #FEFEFE;
+  --surface: #EEF3F8;
+  --ink: #030F27;
+  --accent: #1C41A0;
+  --blocked-fill: #FDCD83;
+  --blocked-ink: #391C02;
+  --locked-fill: #E0E5EC;
+  --locked-ink: #1C2641;
+
+  --button-fill: var(--accent);
+  --button-ink: var(--canvas);
+  --line: var(--ink);
+  --subtle-line: color-mix(in srgb, var(--ink) 52%, var(--canvas));
+  --focus: var(--accent);
+  --ready-fill: var(--surface);
+  --ready-ink: var(--accent);
+  --backdrop: color-mix(in srgb, var(--ink) 48%, transparent);
+}
