@@ -25,8 +25,7 @@
     "dev": "vite",
     "build:core": "tsc -p tsconfig.build.json",
     "preview": "vite preview",
-    "test:e2e": "npm run build && playwright test e2e/",
-    "video:record": "npm run build && playwright test video/record.spec.ts"
+    "test:e2e": "npm run build && playwright test e2e/"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

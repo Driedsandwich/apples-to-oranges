@@ -7,7 +7,7 @@
 - [README](README.md)
 - [Report JSON Schema](report.schema.json)
 - [Synthetic examples](examples/README.md)
-- [Verification results](CHECKS.md)
+- [Core tests](test/audit.test.mjs), run with `npm test`
 
 ## API
 

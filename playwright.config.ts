@@ -6,7 +6,7 @@ const baseURL = `http://127.0.0.1:46379${projectPath}`;
 
 export default defineConfig({
   testDir: '.',
-  testMatch: ['e2e/*.spec.ts', 'video/*.spec.ts'],
+  testMatch: ['e2e/*.spec.ts'],
   workers: 1,
   use: {
     baseURL,

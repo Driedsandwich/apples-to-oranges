@@ -126,7 +126,7 @@ The scripts store the data row numbers for each pair accepted during the review.
 
 From the repository root, run `npm run check` for the TypeScript check and `npm test` for the core tests. The core tests need Python 3 and the DuckDB development dependency installed by `npm ci`.
 
-To run the Playwright browser tests, install Chromium once with `npx playwright install chromium`, or set `APPLES_TO_ORANGES_CHROMIUM` to the executable path of an existing Chromium installation. Chromium is needed here only for Playwright, including if you run the demo recorder. Run `npm run test:e2e` to build the static site, test it at `/apples-to-oranges/` and retake the screenshots.
+To run the Playwright browser tests, install Chromium once with `npx playwright install chromium`, or set `APPLES_TO_ORANGES_CHROMIUM` to the executable path of an existing Chromium installation. Chromium is needed here only for Playwright. Run `npm run test:e2e` to build the static site, test it at `/apples-to-oranges/` and retake the screenshots.
 
 ## Publish on GitHub Pages
 
@@ -136,6 +136,6 @@ To publish your own copy, open **Settings → Pages → Source** in your fork or
 
 ## AI disclosure
 
-Gemini 4 Carbon, Gemini 4 Hydrogen and Grok 4.7 generated the candidate ideas, and Claude Opus 5.5, GPT-6.2 Sol, Grok 4.7 and Gemini 4 Hydrogen scored them; Gemini 4 Carbon proposed this idea. Codex (GPT-6.2 Sol) wrote the code, tests and screenshots. Codex (GPT-6.2 Sol) also wrote the README, the Devpost text and the demo clips. Claude (Opus 5.5) wrote the build instructions and reviewed the results. AI reviewers (Claude Opus 5.5, DeepSeek V4.1 Flash, Qwen4 35B A3B and Cursor Composer 2.5) read the drafts and flagged unclear parts. The scoring helped select this project for submission to the hackathon's SHIP buildathon track. The participant (the person submitting this project) decided to enter, chose to submit the ideas that passed this selection, and is responsible for the final submission.
+Gemini 4 Carbon, Gemini 4 Hydrogen and Grok 4.7 generated the candidate ideas, and Claude Opus 5.5, GPT-6.2 Sol, Grok 4.7 and Gemini 4 Hydrogen scored them; Gemini 4 Carbon proposed this idea. Codex (GPT-6.2 Sol) wrote the code, tests and screenshots. Codex (GPT-6.2 Sol) also wrote the README, the Devpost text and the demo clips. Claude (Opus 5.5) wrote the build instructions, reviewed the results and made small documentation fixes. AI reviewers (Claude Opus 5.5, DeepSeek V4.1 Flash, Qwen4 35B A3B and Cursor Composer 2.5) read the drafts and flagged unclear parts. The scoring helped select this project for submission to the hackathon's SHIP buildathon track. The participant (the person submitting this project) decided to enter, chose to submit the ideas that passed this selection, and is responsible for the final submission.
 
 [MIT license](LICENSE)
