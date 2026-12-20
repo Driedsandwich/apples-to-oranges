@@ -1,6 +1,6 @@
 # Apples to Oranges
 
-[GitHub repository](https://github.com/Driedsandwich/apples-to-oranges) · [Live demo](https://driedsandwich.github.io/apples-to-oranges/)
+[GitHub repository](https://github.com/Driedsandwich/apples-to-oranges) · [Live demo](https://driedsandwich.github.io/apples-to-oranges/) · [Demo video](https://youtu.be/xoYsYSqu9As)
 
 Apples to Oranges helps students, researchers and data analysts check two public-statistics CSVs (comma-separated tables) before joining them. A spreadsheet lookup or standard merge set up to match by place name can pair rows whose figures describe different populations or years. Apples to Oranges checks the measurement unit, denominator (the population the rate is based on), reference year, age band and geographic level, such as district or country. It flags missing and ambiguous matches and blocks the join until the reviewer resolves the conflicts. After the join, the app can export the result and two scripts to reproduce it.
 
@@ -136,6 +136,6 @@ To publish your own copy, open **Settings → Pages → Source** in your fork or
 
 ## AI disclosure
 
-Gemini 4 Carbon, Gemini 4 Hydrogen and Grok 4.7 generated the candidate ideas, and Claude Opus 5.5, GPT-6.2 Sol, Grok 4.7 and Gemini 4 Hydrogen scored them; Gemini 4 Carbon proposed this idea. Codex (GPT-6.2 Sol) wrote the code, tests and screenshots. Codex (GPT-6.2 Sol) also wrote the README, the Devpost text and the demo clips. Claude (Opus 5.5) wrote the build instructions, reviewed the results and made small documentation fixes. AI reviewers (Claude Opus 5.5, DeepSeek V4.1 Flash, Qwen4 35B A3B and Cursor Composer 2.5) read the drafts and flagged unclear parts. The scoring helped select this project for submission to the hackathon's SHIP buildathon track. The participant (the person submitting this project) decided to enter, chose to submit the ideas that passed this selection, and is responsible for the final submission.
+Gemini 4 Carbon, Gemini 4 Hydrogen and Grok 4.7 generated the candidate ideas, and Claude Opus 5.5, GPT-6.2 Sol, Grok 4.7 and Gemini 4 Hydrogen scored them; Gemini 4 Carbon proposed this idea. Codex (GPT-6.2 Sol) wrote the code, tests and screenshots. Codex (GPT-6.2 Sol) also wrote the README, the Devpost text and the program that renders the demo video from captures of the running app. Gemini 4 Neon suggested readability edits to the Devpost text, and GPT-6.2 Sol and Claude (Opus 5.5) checked them against the original wording; edits that changed the meaning were not used. Claude (Opus 5.5) wrote the build instructions and the video script, reviewed the results and made small documentation fixes. The narration is a synthetic voice (Kokoro). AI reviewers (Claude Opus 5.5, DeepSeek V4.1 Flash, Qwen4 35B A3B and Cursor Composer 2.5) read the drafts and flagged unclear parts. The scoring helped select this project for submission to the hackathon's SHIP buildathon track. The participant (the person submitting this project) decided to enter, chose to submit the ideas that passed this selection, and is responsible for the final submission.
 
 [MIT license](LICENSE)
